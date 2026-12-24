@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="ORBITA OS — one space for tasks, study, habits and focus.">
+  <title>ORBITA OS — Personal Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ORBITA home">
+        <span class="brand-mark">O</span>
+        <span><strong>ORBITA</strong><small>PERSONAL OS</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span> Tasks</button>
+        <button class="nav-item" data-view="study"><span>▤</span> Study planner</button>
+        <button class="nav-item" data-view="habits"><span>◈</span> Habits</button>
+        <button class="nav-item" data-view="focus"><span>◷</span> Focus timer</button>
+        <button class="nav-item" data-view="notes"><span>▧</span> Quick notes</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-dot"></span><span>Saved on this device</span></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-foot">ORBITA OS <span>v1.0 MVP</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="crumb">Workspace <span>/</span> <strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="avatar" id="avatar">A</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">YOUR PERSONAL WORKSPACE</div>
+            <h1 id="pageTitle">Good day, <span id="greetingName">Explorer</span>.</h1>
+            <p id="pageSubtitle">A clear space to think, plan and make progress.</p>
+          </div>
+          <button class="primary-btn" id="quickAddBtn">＋ <span>New task</span></button>
+        </div>
+
+        <section class="view active" id="view-dashboard">
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon cyan">✓</span></div><strong id="statCompleted">0</strong><small id="statTaskHint">0 tasks in your list</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Tasks remaining</span><span class="stat-icon purple">◷</span></div><strong id="statRemaining">0</strong><small>Keep moving, one step at a time</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Habits checked today</span><span class="stat-icon green">◈</span></div><strong id="statHabits">0/0</strong><small>Your daily consistency</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Study sessions</span><span class="stat-icon orange">▤</span></div><strong id="statStudy">0</strong><small>Sessions planned today</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-head"><div><h2>Today's tasks</h2><p>Your next steps, all in one place.</p></div><button class="text-btn" data-go="tasks">View all ↗</button></div>
+              <div id="dashboardTasks" class="compact-list"></div>
+            </article>
+            <article class="panel progress-panel">
+              <div class="panel-head"><div><h2>Daily progress</h2><p>Small steps add up.</p></div></div>
+              <div class="ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>completed</small></div></div></div>
+              <div class="progress-caption"><span class="legend-dot"></span><span id="progressCaption">Complete a task to begin your progress.</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2>Habit check-in</h2><p>Build a routine that works for you.</p></div><button class="text-btn" data-go="habits">Manage ↗</button></div>
+              <div id="dashboardHabits" class="habit-mini-list"></div>
+            </article>
+            <article class="panel quote-panel">
+              <div class="quote-orbit">✳</div>
+              <div class="eyebrow">A NOTE TO YOURSELF</div>
+              <h2>Progress is built one focused moment at a time.</h2>
+              <p>Choose one meaningful task. Give it your attention. Begin.</p>
+              <button class="secondary-btn" data-go="focus">Start a focus session →</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-tasks">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Task manager</h2><p>Capture your tasks and decide what matters next.</p></div><button class="primary-btn small" id="addTaskBtn">＋ Add task</button></div>
+            <form id="taskForm" class="inline-form">
+              <input id="taskInput" maxlength="100" placeholder="What do you need to do?" required>
+              <select id="taskPriority" aria-label="Priority"><option value="Normal">Normal</option><option value="High">High priority</option><option value="Low">Low priority</option></select>
+              <button class="primary-btn" type="submit">Add</button>
+            </form>
+            <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="open">To do</button><button class="filter" data-filter="done">Completed</button></div>
+            <div id="taskList" class="task-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-study">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Study planner</h2><p>Plan learning sessions without overloading your day.</p></div></div>
+            <form id="studyForm" class="inline-form study-form">
+              <input id="studySubject" maxlength="60" placeholder="Subject or topic" required>
+              <input id="studyTime" type="time" value="17:00" aria-label="Study time">
+              <input id="studyDuration" type="number" min="5" max="240" value="30" aria-label="Duration in minutes">
+              <button class="primary-btn" type="submit">＋ Add session</button>
+            </form>
+            <div id="studyList" class="study-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-habits">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Habit tracker</h2><p>Check in when you've completed a habit today.</p></div></div>
+            <form id="habitForm" class="inline-form">
+              <input id="habitInput" maxlength="50" placeholder="Add a habit, e.g. Read for 15 minutes" required>
+              <button class="primary-btn" type="submit">＋ Add habit</button>
+            </form>
+            <div id="habitList" class="habit-list"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-focus">
+          <div class="focus-layout">
+            <article class="panel timer-panel">
+              <div class="eyebrow">FOCUS MODE</div><h2>Make room for deep work.</h2>
+              <p>Choose a duration, put distractions aside and focus on one thing.</p>
+              <div class="timer-display" id="timerDisplay">25:00</div>
+              <div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="15">15 min</button><button class="preset" data-minutes="5">5 min</button></div>
+              <div class="timer-actions"><button class="primary-btn" id="timerStart">Start focus</button><button class="secondary-btn" id="timerReset">Reset</button></div>
+              <p class="timer-message" id="timerMessage">Your next focused session starts when you do.</p>
+            </article>
+            <article class="panel focus-tip"><div class="stat-icon purple">✦</div><h2>A simple focus ritual</h2><ol><li>Choose one task.</li><li>Keep only what you need open.</li><li>Work until the timer ends.</li><li>Take a short break.</li></ol></article>
+          </div>
+        </section>
+
+        <section class="view" id="view-notes">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Quick notes</h2><p>Save ideas, reminders and thoughts in your workspace.</p></div><span class="saved-label" id="noteSaved">Saved locally</span></div>
+            <textarea id="notesArea" class="notes-area" maxlength="10000" placeholder="Start writing..."></textarea>
+            <div class="note-footer"><span>Up to 10,000 characters</span><span id="noteCount">0 / 10000</span></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="panel settings-panel">
+            <div class="panel-head"><div><h2>Workspace settings</h2><p>Make ORBITA feel like your own.</p></div></div>
+            <label class="field-label" for="nameInput">Your display name</label>
+            <div class="inline-form"><input id="nameInput" maxlength="30" placeholder="Explorer"><button class="primary-btn" id="saveName">Save name</button></div>
+            <div class="settings-divider"></div>
+            <h3>Your data</h3><p class="muted">Your tasks, habits, study sessions and notes are stored in this browser on this device.</p>
+            <div class="settings-actions"><button class="secondary-btn" id="exportData">Export backup (JSON)</button><label class="secondary-btn import-label" for="importFile">Import backup<input id="importFile" type="file" accept="application/json"></label><button class="danger-btn" id="clearData">Clear all local data</button></div>
+            <p class="privacy-note">Privacy note: this MVP does not create an account or send your data to an ORBITA server. Export a backup before clearing browser data or changing devices.</p>
+          </div>
+        </section>
+
+        <footer class="footer"><span>© <span id="year"></span> ORBITA OS</span><span>Designed for clarity. Built for momentum.</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
